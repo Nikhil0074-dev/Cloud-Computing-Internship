@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}<h1>Dashboard</h1><p>Total tickets: <strong>{{ total }}</strong></p>
+{% for name, rows in groups.items() %}<h2>By {{ name }}</h2><table>
+{% for r in rows %}<tr><td>{{ r.label }}</td><td><meter min="0" max="{{ total }}" value="{{ r.n }}"></meter></td><td>{{ r.n }}</td></tr>{% endfor %}
+</table>{% endfor %}{% endblock %}

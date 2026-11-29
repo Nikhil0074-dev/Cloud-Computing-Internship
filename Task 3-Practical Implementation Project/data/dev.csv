@@ -1,0 +1,26 @@
+text,category,priority
+The wireless in our hostel drops every few minutes and I have an online test now,Network,High
+Pages take forever to load on the campus connection,Network,Medium
+"Ethernet cable socket near desk 4 gives no link, not a rush",Network,Low
+"Nobody in the department can get online, we are stuck",Network,High
+"Hotspot in the canteen has weak coverage, minor thing",Network,Low
+My PC will not boot and my project demo is in an hour,Hardware,High
+"Printouts come out with black lines, please look when free",Hardware,Low
+The spacebar on system 12 sticks while typing,Hardware,Medium
+Display of the seminar hall projector looks blurry,Hardware,Medium
+Laptop charger is damaged and I need it this week,Hardware,Medium
+MATLAB closes by itself whenever I run a script,Software,Medium
+Could you install VS Code on the lab machines sometime,Software,Low
+The database program shows an activation error during our practical exam,Software,High
+Windows update has been looping for two days,Software,Medium
+"IDE theme resets after restart, small annoyance",Software,Low
+I am unable to sign in and the fee deadline is tonight,Account,High
+Please reset the passcode for my portal,Account,Medium
+"My surname is spelled incorrectly in my profile, no urgency",Account,Low
+"Someone else is using my college mail, act immediately",Account,High
+Verification code never arrives on my phone,Account,Medium
+There is smoke coming from the plug point in room 7,Facilities,High
+Two tube lights in the corridor are fused,Facilities,Low
+Drinking water machine has stopped giving cold water,Facilities,Medium
+The AC in the computer lab is dripping onto the systems,Facilities,High
+"A desk drawer handle came off, whenever convenient",Facilities,Low
