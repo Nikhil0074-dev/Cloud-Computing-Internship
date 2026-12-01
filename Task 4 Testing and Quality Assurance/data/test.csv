@@ -1,0 +1,16 @@
+text,category,priority
+Our lab cannot reach any website and the practical starts now,Network,High
+Downloads on the campus wifi crawl in the evenings,Network,Medium
+"The network point in the staff room is loose, fix when convenient",Network,Low
+The system in cabin 3 shows a black screen and I must submit today,Hardware,High
+Scanner makes a grinding sound while scanning pages,Hardware,Medium
+"One USB port on my desktop is slightly loose, not important",Hardware,Low
+Exam software will not launch and students are waiting,Software,High
+Excel keeps hanging when I open large files,Software,Medium
+Please update the PDF reader when you get a chance,Software,Low
+I am locked out of the portal and results registration closes today,Account,High
+My login password stopped working yesterday,Account,Medium
+"Display name on my student profile has a typo, whenever possible",Account,Low
+Exposed electric wire near the classroom door is dangerous,Facilities,High
+The classroom fan runs very slowly,Facilities,Medium
+"Paint is peeling on the library wall, no hurry",Facilities,Low
