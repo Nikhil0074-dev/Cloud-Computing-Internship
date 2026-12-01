@@ -1,0 +1,73 @@
+no,level,test,result,seconds
+1,integration,test_login_required,PASS,0.345
+2,integration,test_register[data0-302],PASS,0.427
+3,integration,test_register[data1-400],PASS,0.336
+4,integration,test_register[data2-400],PASS,0.393
+5,integration,test_register[data3-400],PASS,0.476
+6,integration,test_wrong_password,PASS,0.439
+7,integration,test_sql_injection_in_login_fails,PASS,0.478
+8,integration,test_create_and_list_ticket,PASS,0.519
+9,integration,test_invalid_ticket_rejected[data0],PASS,0.557
+10,integration,test_invalid_ticket_rejected[data1],PASS,0.580
+11,integration,test_invalid_ticket_rejected[data2],PASS,0.523
+12,integration,test_invalid_ticket_rejected[data3],PASS,0.433
+13,integration,test_invalid_ticket_rejected[data4],PASS,0.479
+14,integration,test_users_cannot_see_others_tickets,PASS,0.492
+15,integration,test_html_is_escaped,PASS,0.408
+16,integration,test_role_protection,PASS,0.440
+17,integration,test_admin_updates_status,PASS,0.477
+18,integration,test_bad_status_and_missing_ticket,PASS,0.432
+19,integration,test_pagination,PASS,0.586
+20,integration,test_api_classify,PASS,0.448
+21,integration,test_api_bad_input[body0],PASS,0.529
+22,integration,test_api_bad_input[body1],PASS,0.490
+23,integration,test_api_bad_input[body2],PASS,0.378
+24,integration,test_api_bad_input[body3],PASS,0.370
+25,integration,test_api_bad_input[body4],PASS,0.405
+26,integration,test_csrf_blocks_forged_post,PASS,0.417
+27,integration,test_oversized_request,PASS,0.306
+28,integration,test_security_headers,PASS,0.303
+29,integration,test_urgent_rule_and_low_confidence,PASS,0.307
+30,integration,test_urgent_word_negation[this is urgent-True],PASS,0.000
+31,integration,test_urgent_word_negation[this is not urgent-False],PASS,0.000
+32,integration,test_urgent_word_negation[no emergency here-False],PASS,0.000
+33,integration,"test_urgent_word_negation[not urgent yesterday, but now there is smoke-True]",PASS,0.000
+34,integration,test_saved_row_matches_classifier_output,PASS,0.393
+35,integration,test_database_rejects_invalid_values,PASS,0.303
+36,integration,test_deleting_user_cascades_to_tickets,PASS,0.388
+37,integration,test_logout_ends_session,PASS,0.388
+38,integration,test_create_admin_command,PASS,0.467
+39,integration,test_huge_ticket_id_returns_404_not_500,PASS,0.384
+40,integration,test_anonymous_api_returns_json_401,PASS,0.301
+41,integration,test_repeated_failed_logins_are_blocked,PASS,0.832
+42,integration,test_login_block_expires,PASS,0.975
+43,integration,test_405_uses_app_error_page,PASS,0.395
+44,integration,test_login_limiter_does_not_keep_unused_entries,PASS,0.593
+45,integration,test_admin_list_order_uses_index,PASS,0.437
+46,system,test_uat01_student_raises_ticket,PASS,1.806
+47,system,test_uat02_admin_resolves_and_student_sees_it,PASS,2.192
+48,system,test_uat03_invalid_ticket_keeps_typed_text,PASS,1.338
+49,system,test_uat04_student_cannot_open_dashboard,PASS,1.234
+50,system,test_uat05_admin_dashboard_counts,PASS,1.744
+51,system,test_uat06_mobile_width,PASS,1.379
+52,unit,test_confidence_threshold[probs0-Needs Review],PASS,0.001
+53,unit,test_confidence_threshold[probs1-Hardware],PASS,0.000
+54,unit,test_confidence_threshold[probs2-Network],PASS,0.000
+55,unit,test_urgent_word_overrides_model_priority,PASS,0.003
+56,unit,test_urgent_words[URGENT!-True],PASS,0.000
+57,unit,test_urgent_words[-False],PASS,0.000
+58,unit,test_urgent_words[the fireplace-False],PASS,0.000
+59,unit,test_urgent_words[this is not urgent-False],PASS,0.000
+60,unit,test_urgent_words[this is not very urgent-False],PASS,0.000
+61,unit,test_urgent_words[it isn't urgent-False],PASS,0.000
+62,unit,test_urgent_words[it isn\u2019t really urgent-False],PASS,0.000
+63,unit,"test_urgent_words[wifi is not working, urgent-True]",PASS,0.000
+64,unit,"test_urgent_words[not urgent before, now there is smoke-True]",PASS,0.000
+65,unit,test_validation_boundaries[4-20-False],PASS,0.000
+66,unit,test_validation_boundaries[5-20-True],PASS,0.000
+67,unit,test_validation_boundaries[100-20-True],PASS,0.000
+68,unit,test_validation_boundaries[101-20-False],PASS,0.001
+69,unit,test_validation_boundaries[10-9-False],PASS,0.000
+70,unit,test_validation_boundaries[10-10-True],PASS,0.000
+71,unit,test_validation_boundaries[10-2000-True],PASS,0.000
+72,unit,test_validation_boundaries[10-2001-False],PASS,0.051
