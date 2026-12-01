@@ -1,0 +1,12 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>SmartDesk</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<nav><strong>SmartDesk</strong>
+{% if g.user %}<a href="{{ url_for('tickets.index') }}">Tickets</a>
+<a href="{{ url_for('tickets.new_ticket') }}">New ticket</a>
+{% if g.user.role == 'admin' %}<a href="{{ url_for('tickets.dashboard') }}">Dashboard</a>{% endif %}
+<span class="who">{{ g.user.username }} ({{ g.user.role }})</span>
+<form method="post" action="{{ url_for('auth.logout') }}"><input type="hidden" name="csrf_token" value="{{ csrf_token() }}"><button>Log out</button></form>
+{% else %}<a href="{{ url_for('auth.login') }}">Log in</a><a href="{{ url_for('auth.register') }}">Register</a>{% endif %}</nav>
+<main>{% for m in get_flashed_messages() %}<p class="flash">{{ m }}</p>{% endfor %}
+{% block body %}{% endblock %}</main></body></html>

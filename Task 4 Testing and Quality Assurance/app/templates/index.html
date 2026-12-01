@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block body %}<h1>Tickets</h1>
+<p>Filter: <a href="{{ url_for('tickets.index') }}">All</a>
+{% for s in statuses %} | <a href="{{ url_for('tickets.index', status=s) }}">{{ s }}</a>{% endfor %}</p>
+<div class="scroll"><table><tr><th>#</th><th>Title</th><th>Raised by</th><th>Category</th><th>Priority</th><th>Status</th></tr>
+{% for t in tickets %}<tr><td>{{ t.id }}</td><td>{{ t.title }}<br><small>{{ t.description }}</small></td><td>{{ t.username }}</td>
+<td>{{ t.category }}</td><td class="p-{{ t.priority }}">{{ t.priority }}</td><td>
+{% if g.user.role == 'admin' %}<form method="post" action="{{ url_for('tickets.update_status', ticket_id=t.id) }}">
+<input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+<select name="status">{% for s in statuses %}<option {% if s == t.status %}selected{% endif %}>{{ s }}</option>{% endfor %}</select>
+<button>Save</button></form>{% else %}{{ t.status }}{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">No tickets found.</td></tr>{% endfor %}</table></div>
+<p>{% if page > 1 %}<a href="{{ url_for('tickets.index', page=page-1, status=status) }}">Previous</a>{% endif %}
+{% if has_next %}<a href="{{ url_for('tickets.index', page=page+1, status=status) }}">Next</a>{% endif %}</p>{% endblock %}
