@@ -1,0 +1,1 @@
+{"time":"2026-12-19T17:12:41.441Z","level":"error","msg":"startup failed","error":"ENOTDIR: not a directory, mkdir '/etc/hostname/data'","dataDir":"/etc/hostname/data"}

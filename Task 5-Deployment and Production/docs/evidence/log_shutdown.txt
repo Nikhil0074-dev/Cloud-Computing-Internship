@@ -1,0 +1,2 @@
+{"time":"2026-12-19T17:12:50.943Z","level":"info","msg":"shutdown requested","signal":"SIGTERM"}
+{"time":"2026-12-19T17:12:50.944Z","level":"info","msg":"server closed cleanly"}

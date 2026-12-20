@@ -1,0 +1,44 @@
+# PRODUCTION: same image and hardening as staging; quieter logs, strict rate limit.
+name: taskflow-production
+services:
+  api:
+    image: ${IMAGE:-taskflow-api}:${IMAGE_TAG:-latest}
+    build:
+      context: .
+      args:
+        APP_VERSION: ${IMAGE_TAG:-dev}
+    container_name: taskflow-production
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      APP_ENV: production
+      PORT: "3000"
+      DATA_DIR: /data
+      LOG_LEVEL: info
+      RATE_LIMIT_MAX: "100"
+      APP_VERSION: ${IMAGE_TAG:-dev}
+    ports:
+      - "127.0.0.1:8080:3000"   # only the local reverse proxy (nginx) can reach the container
+    volumes:
+      - production_data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    cpus: 0.5
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+volumes:
+  production_data:

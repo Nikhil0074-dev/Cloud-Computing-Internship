@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TaskFlow</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="card">
+    <header>
+      <h1>TaskFlow</h1>
+      <span id="env-badge" class="badge">loading…</span>
+    </header>
+    <form id="task-form" autocomplete="off">
+      <input id="task-title" type="text" maxlength="120" placeholder="Add a task and press Enter" aria-label="New task" required>
+      <button type="submit">Add</button>
+    </form>
+    <p id="error" class="error" role="alert" hidden></p>
+    <ul id="task-list"></ul>
+    <footer><span id="version">v–</span> · <a href="/health">health</a> · <a href="/metrics">metrics</a></footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

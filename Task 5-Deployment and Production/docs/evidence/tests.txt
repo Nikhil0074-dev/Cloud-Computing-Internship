@@ -1,0 +1,14 @@
+ok 1 - GET /health returns ok
+ok 2 - GET /ready confirms the data directory is writable
+ok 3 - GET /version reports version and environment
+ok 4 - security headers are present and x-powered-by is hidden
+ok 5 - task lifecycle: create, list, update, delete
+ok 6 - validation rejects empty, missing and oversized titles
+ok 7 - malformed JSON returns 400, not a stack trace
+ok 8 - unknown routes return a JSON 404
+ok 9 - data survives an application restart (persistence)
+ok 10 - /metrics exposes Prometheus counters
+ok 11 - rate limiter returns 429 after the limit is exceeded
+# tests 11
+# pass 11
+# fail 0

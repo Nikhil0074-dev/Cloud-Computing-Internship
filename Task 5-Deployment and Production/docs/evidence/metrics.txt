@@ -1,0 +1,6 @@
+http_requests_total{method="GET",route="/api/tasks",status="200"} 3000
+http_request_duration_ms_sum 826.47
+http_request_duration_ms_count 3000
+process_resident_memory_bytes 121331712
+process_uptime_seconds 3
+app_info{version="1.1.0",environment="staging"} 1

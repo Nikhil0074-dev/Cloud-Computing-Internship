@@ -1,0 +1,127 @@
+
+=== 1. Initial release 1.0.0 to staging, then production ===
+[deploy] 1.0.0 -> staging (currently: nothing)
+Smoke test against http://localhost:8081
+  PASS  GET /health -> 200
+  PASS  GET /ready -> 200
+  PASS  environment is staging
+  PASS  version is 1.0.0
+  PASS  GET / (front end) -> 200
+  PASS  POST /api/tasks created 8b1484f1-33ea-40cf-8d24-aab837c008df
+  PASS  GET /api/tasks lists the new task
+  PASS  DELETE /api/tasks/8b1484f1-33ea-40cf-8d24-aab837c008df -> 204
+  PASS  X-Content-Type-Options present
+  PASS  Content-Security-Policy present
+  PASS  X-Powered-By hidden
+
+RESULT: ALL CHECKS PASSED
+[deploy] SUCCESS: 1.0.0 live on staging
+[deploy] 1.0.0 -> production (currently: nothing)
+Smoke test against http://localhost:8080
+  PASS  GET /health -> 200
+  PASS  GET /ready -> 200
+  PASS  environment is production
+  PASS  version is 1.0.0
+  PASS  GET / (front end) -> 200
+  PASS  POST /api/tasks created 70e186c8-7b42-4865-9a33-f4aa067c03c5
+  PASS  GET /api/tasks lists the new task
+  PASS  DELETE /api/tasks/70e186c8-7b42-4865-9a33-f4aa067c03c5 -> 204
+  PASS  X-Content-Type-Options present
+  PASS  Content-Security-Policy present
+  PASS  X-Powered-By hidden
+
+RESULT: ALL CHECKS PASSED
+[deploy] SUCCESS: 1.0.0 live on production
+
+=== 2. Release 1.1.0: staging first, then promote to production ===
+[deploy] 1.1.0 -> staging (currently: 1.0.0)
+Smoke test against http://localhost:8081
+  PASS  GET /health -> 200
+  PASS  GET /ready -> 200
+  PASS  environment is staging
+  PASS  version is 1.1.0
+  PASS  GET / (front end) -> 200
+  PASS  POST /api/tasks created ebc50163-19c3-4ed3-adf9-b24c0579411a
+  PASS  GET /api/tasks lists the new task
+  PASS  DELETE /api/tasks/ebc50163-19c3-4ed3-adf9-b24c0579411a -> 204
+  PASS  X-Content-Type-Options present
+  PASS  Content-Security-Policy present
+  PASS  X-Powered-By hidden
+
+RESULT: ALL CHECKS PASSED
+[deploy] SUCCESS: 1.1.0 live on staging
+[deploy] 1.1.0 -> production (currently: 1.0.0)
+Smoke test against http://localhost:8080
+  PASS  GET /health -> 200
+  PASS  GET /ready -> 200
+  PASS  environment is production
+  PASS  version is 1.1.0
+  PASS  GET / (front end) -> 200
+  PASS  POST /api/tasks created ab8fedc0-0ee0-459a-b3f3-1f507d38bd6c
+  PASS  GET /api/tasks lists the new task
+  PASS  DELETE /api/tasks/ab8fedc0-0ee0-459a-b3f3-1f507d38bd6c -> 204
+  PASS  X-Content-Type-Options present
+  PASS  Content-Security-Policy present
+  PASS  X-Powered-By hidden
+
+RESULT: ALL CHECKS PASSED
+[deploy] SUCCESS: 1.1.0 live on production
+[check] production data after upgrade:
+{"title":"customer data that must survive deploys"}
+
+=== 3. Bad release 1.2.0 (DATA_DIR points at a file, not a folder) goes to staging and must be caught ===
+[deploy] 1.2.0 -> staging (currently: 1.1.0)
+Smoke test against http://localhost:8081
+  FAIL  GET /health -> 000
+  FAIL  GET /ready -> 000
+  FAIL  environment is not staging ()
+  FAIL  version is not 1.2.0 ()
+  FAIL  GET / -> 000
+  FAIL  POST /api/tasks did not return an id ()
+  FAIL  X-Content-Type-Options missing
+  FAIL  Content-Security-Policy missing
+  PASS  X-Powered-By hidden
+
+RESULT: 8 CHECK(S) FAILED
+[deploy] smoke test FAILED for 1.2.0
+[deploy] automatic rollback to 1.1.0
+Smoke test against http://localhost:8081
+  PASS  GET /health -> 200
+  PASS  GET /ready -> 200
+  PASS  environment is staging
+  PASS  version is 1.1.0
+  PASS  GET / (front end) -> 200
+  PASS  POST /api/tasks created dc8842d7-282b-4a4f-abf3-f7df32ee61f1
+  PASS  GET /api/tasks lists the new task
+  PASS  DELETE /api/tasks/dc8842d7-282b-4a4f-abf3-f7df32ee61f1 -> 204
+  PASS  X-Content-Type-Options present
+  PASS  Content-Security-Policy present
+  PASS  X-Powered-By hidden
+
+RESULT: ALL CHECKS PASSED
+[deploy] rollback complete: 1.1.0 restored
+[check] staging is back on: 1.1.0
+
+=== 4. Manual rollback drill on production: 1.1.0 -> 1.0.0 ===
+[rollback] production 1.1.0 -> 1.0.0
+Smoke test against http://localhost:8080
+  PASS  GET /health -> 200
+  PASS  GET /ready -> 200
+  PASS  environment is production
+  PASS  version is 1.0.0
+  PASS  GET / (front end) -> 200
+  PASS  POST /api/tasks created 6d5e3e13-4379-45e3-b1e7-aa4a9d90a91c
+  PASS  GET /api/tasks lists the new task
+  PASS  DELETE /api/tasks/6d5e3e13-4379-45e3-b1e7-aa4a9d90a91c -> 204
+  PASS  X-Content-Type-Options present
+  PASS  Content-Security-Policy present
+  PASS  X-Powered-By hidden
+
+RESULT: ALL CHECKS PASSED
+[check] production data after rollback:
+{"title":"customer data that must survive deploys"}
+
+=== 5. Graceful shutdown ===
+[logs] last shutdown lines:
+{"time":"2026-12-19T17:12:50.943Z","level":"info","msg":"shutdown requested","signal":"SIGTERM"}
+{"time":"2026-12-19T17:12:50.944Z","level":"info","msg":"server closed cleanly"}
