@@ -1,0 +1,26 @@
+{
+  "name": "careertrack",
+  "version": "1.0.0",
+  "description": "CareerTrack - a job and internship application tracker for freshers (capstone project)",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/*.test.js",
+    "coverage": "node --disable-warning=ExperimentalWarning --test --experimental-test-coverage tests/*.test.js",
+    "seed": "node --disable-warning=ExperimentalWarning scripts/seed-demo.js",
+    "benchmark": "node --disable-warning=ExperimentalWarning scripts/benchmark.js",
+    "audit:prod": "npm audit --omit=dev --audit-level=high"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "compression": "^1.7.4",
+    "express": "^4.19.2",
+    "express-rate-limit": "^7.4.0",
+    "helmet": "^7.1.0",
+    "jsonwebtoken": "^9.0.2"
+  }
+}

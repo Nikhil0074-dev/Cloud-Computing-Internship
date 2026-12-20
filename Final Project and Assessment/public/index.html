@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="CareerTrack: track job and internship applications, deadlines and interview progress.">
+  <title>CareerTrack</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="logo" aria-hidden="true">CT</span> CareerTrack</div>
+    <div id="user-box" class="user-box" hidden>
+      <span id="user-name"></span>
+      <button id="btn-export" class="btn ghost" type="button">Export CSV</button>
+      <button id="btn-logout" class="btn ghost" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- Sign in / register -->
+    <section id="auth-view" class="auth-card" aria-labelledby="auth-title">
+      <h1 id="auth-title">Welcome to CareerTrack</h1>
+      <p class="muted">Keep every job and internship application, deadline and interview in one place.</p>
+      <div class="tabs" role="tablist">
+        <button id="tab-login" class="tab active" role="tab" aria-selected="true" type="button">Sign in</button>
+        <button id="tab-register" class="tab" role="tab" aria-selected="false" type="button">Create account</button>
+      </div>
+      <form id="auth-form" novalidate>
+        <label id="name-row" for="f-name" hidden>Name<input id="f-name" type="text" autocomplete="name" maxlength="80"></label>
+        <label for="f-email">E-mail<input id="f-email" type="email" autocomplete="email" required maxlength="120"></label>
+        <label for="f-password">Password<input id="f-password" type="password" autocomplete="current-password" required minlength="8" maxlength="128"></label>
+        <p id="auth-error" class="error" role="alert" hidden></p>
+        <button id="auth-submit" class="btn primary" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <!-- Dashboard + list -->
+    <section id="app-view" hidden>
+      <div id="stat-cards" class="cards" aria-label="Summary"></div>
+      <div id="alerts"></div>
+      <div class="panels">
+        <section class="panel" aria-labelledby="chart-title">
+          <h2 id="chart-title">Pipeline</h2>
+          <div id="chart"></div>
+        </section>
+        <section class="panel" aria-labelledby="dl-title">
+          <h2 id="dl-title">Apply before (next 14 days)</h2>
+          <ul id="deadline-list" class="plain"></ul>
+        </section>
+      </div>
+
+      <section class="panel" aria-labelledby="list-title">
+        <div class="list-head">
+          <h2 id="list-title">Applications</h2>
+          <button id="btn-add" class="btn primary" type="button">+ Add application</button>
+        </div>
+        <div class="toolbar">
+          <input id="q" type="search" placeholder="Search company, role or location" aria-label="Search">
+          <select id="f-status" aria-label="Filter by status"><option value="">All statuses</option></select>
+          <select id="f-type" aria-label="Filter by type"><option value="">All types</option><option>Full-time</option><option>Internship</option></select>
+          <select id="f-sort" aria-label="Sort by">
+            <option value="updated">Recently updated</option><option value="deadline">Deadline</option>
+            <option value="company">Company</option><option value="applied">Applied date</option><option value="created">Date added</option>
+          </select>
+          <button id="btn-order" class="btn ghost" type="button" aria-label="Toggle sort direction">&#8595;</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Company and role</th><th>Type</th><th>Status</th><th>Deadline</th><th>Applied</th><th><span class="sr">Actions</span></th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p id="empty" class="muted center" hidden>No applications match. Add your first one with the button above.</p>
+        <div class="pager"><button id="prev" class="btn ghost" type="button">Previous</button><span id="page-info" class="muted"></span><button id="next" class="btn ghost" type="button">Next</button></div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="dlg" aria-labelledby="dlg-title">
+    <form id="app-form" novalidate>
+      <h2 id="dlg-title">Add application</h2>
+      <div class="grid">
+        <label>Company *<input name="company" maxlength="100" required></label>
+        <label>Role *<input name="role" maxlength="100" required></label>
+        <label>Location<input name="location" maxlength="100"></label>
+        <label>Type<select name="jobType"><option>Full-time</option><option>Internship</option></select></label>
+        <label>Status<select name="status"></select></label>
+        <label>Salary / stipend<input name="salaryText" maxlength="100" placeholder="e.g. 3.5 LPA"></label>
+        <label>Apply before<input name="deadline" type="date"></label>
+        <label>Applied on<input name="appliedOn" type="date"></label>
+        <label class="wide">Official source link<input name="sourceUrl" type="url" maxlength="500" placeholder="https://"></label>
+        <label class="wide">Notes<textarea name="notes" rows="3" maxlength="2000"></textarea></label>
+        <label class="check wide"><input name="feeWarning" type="checkbox"> This listing asks for an application fee (be careful: genuine employers do not charge candidates)</label>
+      </div>
+      <p id="form-error" class="error" role="alert" hidden></p>
+      <div id="history" hidden><h3>Timeline</h3><ol id="history-list" class="plain"></ol></div>
+      <div class="actions"><button id="dlg-cancel" class="btn ghost" type="button">Cancel</button><button class="btn primary" type="submit">Save</button></div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>
